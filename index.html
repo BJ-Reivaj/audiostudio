@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioStudio · Guía Interactiva y Técnica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Esferas ambientales para Liquid Glass -->
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
+    <!-- Barra superior estilo Apple -->
+    <nav class="glass-navbar">
+        <div class="nav-inner">
+            <span class="brand-logo">AudioStudio</span>
+
+            <div class="module-switcher" role="tablist" aria-label="Secciones de la guía">
+                <button type="button" class="tab-btn activo" data-vista="aprender">Aprender</button>
+                <button type="button" class="tab-btn" data-vista="escenarios">Escenarios</button>
+                <button type="button" class="tab-btn" data-vista="herramientas">Herramientas</button>
+                <button type="button" class="tab-btn" data-vista="tienda">Tienda</button>
+                <button type="button" class="tab-btn" data-vista="todo">Ver Todo</button>
+            </div>
+
+            <div class="role-controls">
+                <span class="badge-modo" id="indicador-modo">Espectador</span>
+                <button type="button" id="btn-modo-usuario" class="pill-btn activo">Usuario</button>
+                <button type="button" id="btn-modo-admin" class="pill-btn">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <span class="hero-kicker">Guía Progresiva de Sonido</span>
+        <h1 id="titulo-principal">Audio desde Cero: Entiende, Ajusta y Domina tu Sonido</h1>
+        <p id="subtitulo-principal">Cambia entre módulos para aprender paso a paso, revisar escenarios reales o usar las herramientas interactivas sin perderte en una página interminable.</p>
+    </header>
+
+    <!-- PANEL DEL ADMINISTRADOR -->
+    <section id="panel-admin" class="glass-card admin-panel oculto">
+        <span class="nivel-tag admin-tag">Control Total</span>
+        <h2>Panel de Administrador</h2>
+        <p>Modifica textos, consejo acústico y video. Los cambios se guardan en este navegador.</p>
+
+        <div class="admin-grid">
+            <div class="form-group">
+                <label for="input-titulo">Título principal:</label>
+                <input type="text" id="input-titulo">
+            </div>
+
+            <div class="form-group">
+                <label for="input-subtitulo">Subtítulo principal:</label>
+                <input type="text" id="input-subtitulo">
+            </div>
+
+            <div class="form-group">
+                <label for="input-nivel1">Texto Nivel 1 (Desde Cero):</label>
+                <textarea id="input-nivel1" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="input-nivel2">Texto Nivel 2 (Equipos):</label>
+                <textarea id="input-nivel2" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="input-nivel3">Texto Nivel 3 (Técnico):</label>
+                <textarea id="input-nivel3" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="input-consejo">Consejo destacado:</label>
+                <textarea id="input-consejo" rows="2"></textarea>
+            </div>
+
+            <div class="form-group full-span">
+                <label for="input-video-url">Enlace de YouTube (normal o embed):</label>
+                <input type="text" id="input-video-url" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <button type="button" id="btn-guardar-cambios" class="btn-primary">Guardar Cambios</button>
+            <button type="button" id="btn-restablecer-textos" class="btn-danger">Restablecer Todo</button>
+        </div>
+        <p id="mensaje-admin" class="mensaje-estado"></p>
+
+        <hr class="admin-divider">
+        <div class="admin-db-header">
+            <div>
+                <h3>Base de Datos de Encuestas / Configuraciones</h3>
+                <p>Registros enviados por los usuarios (visible únicamente para el administrador).</p>
+            </div>
+            <div class="admin-actions">
+                <button type="button" id="btn-exportar-csv" class="pill-btn">Exportar CSV</button>
+                <button type="button" id="btn-vaciar-db" class="btn-danger">Vaciar Base de Datos</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Usuario / Setup</th>
+                        <th>Espacio</th>
+                        <th>Sistema</th>
+                        <th>Watts RMS</th>
+                        <th>Diagnóstico</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-db-admin"></tbody>
+            </table>
+        </div>
+
+        <hr class="admin-divider">
+        <div class="admin-db-header">
+            <div>
+                <h3>Base de Datos de Clientes y Compras</h3>
+                <p>Registro de compras con número de cuenta y tarjeta.</p>
+            </div>
+            <div class="admin-actions">
+                <button type="button" id="btn-exportar-compras-csv" class="pill-btn">Exportar Compras CSV</button>
+                <button type="button" id="btn-vaciar-compras" class="btn-danger">Vaciar Compras</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>No. Cuenta</th>
+                        <th>Tarjeta</th>
+                        <th>Producto</th>
+                        <th>Cant.</th>
+                        <th>Total</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-compras-admin"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <main>
+        <!-- MÓDULO 1: APRENDER (NIVEL 1, 2 Y 3) -->
+        <div id="modulo-aprender" class="modulo-grupo">
+            <section class="glass-card">
+                <span class="nivel-tag">Nivel 1 · Principiante</span>
+                <h2>¿Qué es el sonido y por qué cambia según el cuarto?</h2>
+                <p id="texto-nivel1">Si nunca has estudiado audio, imagina el sonido como ondas invisibles que viajan por el aire cuando algo vibra. Por eso una misma bocina suena clara en una sala con muebles y retumba en un cuarto vacío: las paredes rebotan o absorben esas ondas.</p>
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=900" alt="Consola y equipo de mezcla de audio">
+                </div>
+            </section>
+
+            <section class="glass-card">
+                <span class="nivel-tag">Nivel 2 · Intermedio</span>
+                <h2>La cadena del sonido: ¿qué hace cada equipo?</h2>
+                <p id="texto-nivel2">Para escuchar música o películas con buena calidad, la señal atraviesa varios componentes conectados en orden. Si uno falla o está mal calibrado, todo el sistema pierde claridad.</p>
+
+                <div class="feature-grid">
+                    <div class="mini-glass">
+                        <h3>1. Fuente</h3>
+                        <p>El origen de la señal: celular, laptop, consola o reproductor digital.</p>
+                    </div>
+                    <div class="mini-glass">
+                        <h3>2. Amplificador</h3>
+                        <p>Aumenta la fuerza eléctrica de la señal para mover las bocinas sin distorsión.</p>
+                    </div>
+                    <div class="mini-glass">
+                        <h3>3. Bocinas</h3>
+                        <p>Transforman la energía eléctrica en vibración de aire que llega a tus oídos.</p>
+                    </div>
+                    <div class="mini-glass">
+                        <h3>4. Subwoofer</h3>
+                        <p>Especialista en frecuencias muy bajas para dar cuerpo y pegada física.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="glass-card">
+                <span class="nivel-tag">Nivel 3 · Técnico</span>
+                <h2>Frecuencias (Hz), Vías y Potencia RMS</h2>
+                <p id="texto-nivel3">Al subir de nivel aparecen especificaciones clave: los Hertz (Hz) miden qué tan grave o agudo es un sonido, las vías indican cuántos altavoces dividen el trabajo dentro de una caja y los Watts RMS reflejan la potencia continua real.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Banda / Transductor</th>
+                                <th>Rango de Frecuencia</th>
+                                <th>Aporte Sonoro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Graves · Woofer / Sub</td>
+                                <td>20 Hz – 250 Hz</td>
+                                <td>Profundidad, pegada y energía física de bajos.</td>
+                            </tr>
+                            <tr>
+                                <td>Medios · Mid-range</td>
+                                <td>250 Hz – 2,000 Hz</td>
+                                <td>Presencia de voces, guitarras e instrumentos principales.</td>
+                            </tr>
+                            <tr>
+                                <td>Agudos · Tweeter</td>
+                                <td>2,000 Hz – 20,000 Hz</td>
+                                <td>Brillo, detalle fino, platillos y sensación de aire.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="consejo-box">
+                    <h3>Consejo Acústico Destacado</h3>
+                    <p id="texto-consejo">Separa tus bocinas al menos 20 a 30 cm de la pared trasera y evita encerrarlas en esquinas para mantener graves limpios y definidos.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- MÓDULO 2: ESCENARIOS REALES -->
+        <div id="modulo-escenarios" class="modulo-grupo oculto">
+            <section class="glass-card">
+                <span class="nivel-tag">Guía Visual Aplicada</span>
+                <h2>Escenarios Reales y Qué Cuidar en Cada Uno</h2>
+                <p>En lugar de ver fotos sin contexto, revisa cómo cambia el enfoque según el entorno donde colocas tu audio.</p>
+
+                <div class="scenario-selector">
+                    <button type="button" class="scenario-btn activo" data-escenario="estudio">Monitores en Escritorio</button>
+                    <button type="button" class="scenario-btn" data-escenario="microfono">Voz y Captura</button>
+                    <button type="button" class="scenario-btn" data-escenario="sala">Sala y Alta Fidelidad</button>
+                </div>
+
+                <div class="scenario-showcase" id="escenario-detalle">
+                    <img id="img-escenario" src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=900" alt="Monitores de estudio profesionales">
+                    <div class="scenario-info">
+                        <h3 id="titulo-escenario">Escucha Cercana en Escritorio (Campo Cercano)</h3>
+                        <p id="desc-escenario"><strong>Qué ves:</strong> Monitores orientados hacia el oyente. <strong>Clave práctica:</strong> Forma un triángulo equilátero entre ambas bocinas y tu cabeza, y evita que el borde del escritorio rebote el sonido directamente hacia arriba.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="glass-card video-section">
+                <span class="nivel-tag">Material Audiovisual</span>
+                <h2>Demostración en Video</h2>
+                <p>Refuerza los conceptos de acústica, frecuencias y ajuste de equipo.</p>
+                <div class="video-container">
+                    <iframe id="iframe-video" src="https://www.youtube.com/embed/lt8WROqPyS0?si=IKiKnT1ti9NY0mrl" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </section>
+        </div>
+
+        <!-- MÓDULO 3: HERRAMIENTAS INTERACTIVAS -->
+        <div id="modulo-herramientas" class="modulo-grupo oculto">
+            <!-- Explorador de Frecuencias -->
+            <section class="glass-card">
+                <span class="nivel-tag">Herramienta 1 · Espectro</span>
+                <h2>Explorador Visual de Frecuencias</h2>
+                <p>Selecciona una banda para ver dónde actúa y qué ajustar cuando el sonido se siente desequilibrado.</p>
+
+                <div class="freq-tabs">
+                    <button type="button" class="freq-btn activo" data-banda="graves">Graves (20–250 Hz)</button>
+                    <button type="button" class="freq-btn" data-banda="medios">Medios (250–2k Hz)</button>
+                    <button type="button" class="freq-btn" data-banda="agudos">Agudos (2k–20k Hz)</button>
+                </div>
+
+                <div class="spectrum-visual" id="spectrum-bars">
+                    <span style="height: 88%"></span>
+                    <span style="height: 76%"></span>
+                    <span style="height: 62%"></span>
+                    <span style="height: 35%"></span>
+                    <span style="height: 24%"></span>
+                    <span style="height: 18%"></span>
+                    <span style="height: 15%"></span>
+                    <span style="height: 12%"></span>
+                </div>
+
+                <div class="mini-glass freq-detail" id="detalle-frecuencia">
+                    <h3>Graves · Cuerpo y Pegada (20 Hz – 250 Hz)</h3>
+                    <p><strong>Qué vive aquí:</strong> Bombos, bajos eléctricos, explosiones de cine y vibración profunda.</p>
+                    <p><strong>Diagnóstico rápido:</strong> Cuando hay exceso o mala ubicación se siente un zumbido pesado que tapa las voces. Solución: aleja el subwoofer de esquinas o baja ligeramente la zona de 80–120 Hz.</p>
+                </div>
+            </section>
+
+            <!-- Simulador de Ecualización Rápida -->
+            <section class="glass-card">
+                <span class="nivel-tag">Herramienta 2 · Balance Tonal</span>
+                <h2>Simulador de Ajuste de Tono</h2>
+                <p>Mueve los controles o elige un perfil para ver cómo cambia el balance de tu sonido.</p>
+
+                <div class="preset-row">
+                    <button type="button" class="pill-btn activo" data-preset="plano">Plano / Estudio</button>
+                    <button type="button" class="pill-btn" data-preset="cine">Cine / Impacto</button>
+                    <button type="button" class="pill-btn" data-preset="voces">Voces / Claridad</button>
+                </div>
+
+                <div class="sliders-grid">
+                    <div class="slider-item">
+                        <label for="slider-graves">Graves: <strong id="val-graves">0 dB</strong></label>
+                        <input type="range" id="slider-graves" min="-6" max="6" value="0" step="1">
+                    </div>
+                    <div class="slider-item">
+                        <label for="slider-medios">Medios: <strong id="val-medios">0 dB</strong></label>
+                        <input type="range" id="slider-medios" min="-6" max="6" value="0" step="1">
+                    </div>
+                    <div class="slider-item">
+                        <label for="slider-agudos">Agudos: <strong id="val-agudos">0 dB</strong></label>
+                        <input type="range" id="slider-agudos" min="-6" max="6" value="0" step="1">
+                    </div>
+                </div>
+
+                <div class="mini-glass" id="diagnostico-eq">
+                    <strong>Balance actual:</strong> Respuesta equilibrada. Ideal para escuchar tal como se mezcló sin forzar ninguna zona.
+                </div>
+            </section>
+
+            <!-- Evaluador y Checklist -->
+            <section class="glass-card">
+                <span class="nivel-tag">Herramienta 3 · Setup y Revisión</span>
+                <h2>Evaluador de Configuración y Checklist</h2>
+                <p>Simula tu equipo según el tamaño del espacio y envía tu configuración.</p>
+
+                <form id="form-configuracion">
+                    <div class="admin-grid">
+                        <div class="form-group">
+                            <label for="nombre-setup">Nombre del setup:</label>
+                            <input type="text" id="nombre-setup" placeholder="Ej. Cuarto Principal" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tamano-espacio">Tamaño del espacio:</label>
+                            <select id="tamano-espacio">
+                                <option value="pequeno">Pequeño (habitación / escritorio)</option>
+                                <option value="mediano">Mediano (sala / estudio)</option>
+                                <option value="grande">Grande (salón / espacio abierto)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipo-sistema">Tipo de sistema:</label>
+                            <select id="tipo-sistema">
+                                <option value="2-vias">Bocinas de 2 vías</option>
+                                <option value="3-vias">Bocinas de 3 vías</option>
+                                <option value="subwoofer">Sistema 2.1 con Subwoofer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="potencia-rms">Potencia estimada (Watts RMS):</label>
+                            <input type="number" id="potencia-rms" min="1" placeholder="Ej. 150" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Evaluar y Guardar Setup</button>
+                </form>
+
+                <div id="resultado-evaluacion" class="resultado-box oculto"></div>
+
+                <div class="checklist-box">
+                    <div class="checklist-header">
+                        <h3>Checklist Antes de Encender tu Equipo</h3>
+                        <span id="progreso-checklist" class="badge-modo">0 / 4 listos</span>
+                    </div>
+                    <label class="check-item"><input type="checkbox" class="check-audio"> Bocinas formando un triángulo equilátero hacia el oyente.</label>
+                    <label class="check-item"><input type="checkbox" class="check-audio"> Polaridad correcta (+ con + y - con -) en cada cable.</label>
+                    <label class="check-item"><input type="checkbox" class="check-audio"> Volumen del amplificador al mínimo antes de encender.</label>
+                    <label class="check-item"><input type="checkbox" class="check-audio"> Tweeters apuntando aproximadamente a la altura de los oídos.</label>
+                </div>
+            </section>
+        </div>
+
+        <!-- MÓDULO 4: TIENDA DE EQUIPO DE SONIDO -->
+        <div id="modulo-tienda" class="modulo-grupo oculto">
+            <section class="glass-card">
+                <span class="nivel-tag">Catálogo AudioStudio</span>
+                <h2>Tienda de Equipos de Sonido</h2>
+                <p>Filtra por categoría, elige un producto y completa tus datos de cliente, número de cuenta y tarjeta para registrar tu compra.</p>
+
+                <div class="preset-row" id="filtros-tienda">
+                    <button type="button" class="pill-btn filtro-prod activo" data-categoria="Todos">Todos</button>
+                    <button type="button" class="pill-btn filtro-prod" data-categoria="Amplificación">Amplificación</button>
+                    <button type="button" class="pill-btn filtro-prod" data-categoria="Graves">Graves</button>
+                    <button type="button" class="pill-btn filtro-prod" data-categoria="Bocinas">Bocinas</button>
+                    <button type="button" class="pill-btn filtro-prod" data-categoria="Procesamiento">Procesamiento</button>
+                    <button type="button" class="pill-btn filtro-prod" data-categoria="Audio Personal">Audio Personal</button>
+                </div>
+
+                <div id="catalogo-tienda" class="tienda-grid"></div>
+            </section>
+
+            <section class="glass-card" id="seccion-checkout">
+                <span class="nivel-tag">Registro de Cliente y Pago</span>
+                <h2>Completar Compra</h2>
+                <p id="resumen-producto-seleccionado">Selecciona un producto del catálogo para cargar su precio o escríbelo abajo.</p>
+
+                <form id="form-compra-tienda">
+                    <div class="admin-grid">
+                        <div class="form-group">
+                            <label for="compra-producto">Producto:</label>
+                            <select id="compra-producto" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compra-cantidad">Cantidad:</label>
+                            <input type="number" id="compra-cantidad" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compra-cliente">Nombre completo del cliente:</label>
+                            <input type="text" id="compra-cliente" placeholder="Ej. Alejandro López" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compra-correo">Correo electrónico:</label>
+                            <input type="email" id="compra-correo" placeholder="cliente@correo.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compra-cuenta">Número de cuenta:</label>
+                            <input type="text" id="compra-cuenta" placeholder="Ej. CTA-1001 o 1234567890" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compra-tarjeta">Número de tarjeta:</label>
+                            <input type="text" id="compra-tarjeta" maxlength="19" placeholder="Ej. 4532 8910 2345 6789" required>
+                        </div>
+                    </div>
+
+                    <div class="mini-glass" id="total-compra-preview" style="margin-bottom: 16px;">
+                        Total a pagar: <strong>$0.00</strong>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Registrar Compra</button>
+                </form>
+
+                <div id="mensaje-compra" class="resultado-box oculto"></div>
+            </section>
+
+            <section class="glass-card">
+                <span class="nivel-tag">Historial del Cliente</span>
+                <h2>Mis Compras Registradas</h2>
+                <p>Consulta el registro de compras guardadas con número de cuenta y terminación de tarjeta.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>No. Cuenta</th>
+                                <th>Tarjeta</th>
+                                <th>Producto</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-compras-usuario"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; AudioStudio · Guía Interactiva de Sonido · Proyecto Académico</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
